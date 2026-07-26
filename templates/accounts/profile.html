@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:80px 0;">
+
+    <h1>My Profile</h1>
+
+    <p>Name : {{ request.user.get_full_name }}</p>
+
+    <p>Username : {{ request.user.username }}</p>
+
+    <p>Email : {{ request.user.email }}</p>
+
+    <p>Phone : {{ request.user.phone }}</p>
+
+    <a href="{% url 'edit_profile' %}">
+        Edit Profile
+    </a>
+
+</div>
+
+{% endblock %}

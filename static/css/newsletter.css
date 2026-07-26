@@ -1,0 +1,101 @@
+/* ======================
+      NEWSLETTER
+====================== */
+
+.newsletter{
+
+    padding:100px 0;
+
+    background:linear-gradient(135deg,#2E7D32,#4CAF50);
+
+}
+
+.newsletter-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:70px;
+
+}
+
+.newsletter-content{
+
+    color:white;
+
+    flex:1;
+
+}
+
+.newsletter-content h2{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+}
+
+.newsletter-content p{
+
+    font-size:18px;
+
+    opacity:.9;
+
+    line-height:1.8;
+
+}
+
+.newsletter-form{
+
+    display:flex;
+
+    flex:1;
+
+    background:white;
+
+    border-radius:60px;
+
+    overflow:hidden;
+
+}
+
+.newsletter-form input{
+
+    flex:1;
+
+    border:none;
+
+    padding:22px;
+
+    font-size:17px;
+
+    outline:none;
+
+}
+
+.newsletter-form button{
+
+    border:none;
+
+    background:#1B5E20;
+
+    color:white;
+
+    padding:0 45px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    transition:.3s;
+
+}
+
+.newsletter-form button:hover{
+
+    background:#144218;
+
+}

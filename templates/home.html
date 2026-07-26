@@ -1,0 +1,459 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-container">
+
+        <div class="hero-left">
+
+            <span class="hero-tag">
+                🌿 100% Natural Cleaning Products
+            </span>
+
+            <h1>
+                Clean Living
+                <br>
+                Starts Here.
+            </h1>
+
+            <p>
+                Premium eco-friendly cleaning products that keep your
+                home sparkling clean while protecting your family
+                and nature.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#" class="btn btn-primary">
+                    Shop Now
+                </a>
+
+                <a href="#" class="btn btn-secondary">
+                    Learn More
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h2>500+</h2>
+                    <p>Happy Families</p>
+                </div>
+
+                <div>
+                    <h2>50+</h2>
+                    <p>Products</p>
+                </div>
+
+                <div>
+                    <h2>100%</h2>
+                    <p>Natural</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <img src="{% static 'images/hero/hero.png' %}" alt="DHARA">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>SHOP BY CATEGORY</span>
+
+            <h2>
+                Explore Our Products
+            </h2>
+
+            <p>
+
+                Find the perfect natural cleaning solution
+                for every corner of your home.
+
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <div class="category-card">
+
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% else %}
+                <img src="{% static 'images/categories/default.png' %}" alt="{{ category.name }}">
+                {% endif %}
+
+                <h3>{{ category.name }}</h3>
+
+            </div>
+
+            {% empty %}
+
+            <p>No categories available.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- ================= FEATURED PRODUCTS ================= -->
+
+        <section class="featured-products">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>OUR COLLECTION</span>
+
+                    <h2>Featured Products</h2>
+
+                    <p>
+                        Crafted with nature. Trusted by families.
+                    </p>
+
+                </div>
+                <div class="product-grid">
+
+                    {% for product in featured_products %}
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                            <img src="{% static 'images/products/default.png' %}" alt="{{ product.name }}">
+                            {% endif %}
+
+                            {% if product.is_featured %}
+                            <span class="badge">Best Seller</span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p>{{ product.weight }} kg</p>
+
+                            <div class="rating">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+
+                            <div class="price">
+
+                                {% if product.discount_price %}
+
+                                <span class="new-price">
+                                    ₹{{ product.discount_price }}
+                                </span>
+
+                                <span class="old-price">
+                                    ₹{{ product.price }}
+                                </span>
+
+                                {% else %}
+
+                                <span class="new-price">
+                                    ₹{{ product.price }}
+                                </span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <a href="#" class="primary-btn">
+                                Add to Cart
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <p>No featured products available.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= WHY CHOOSE US ================= -->
+
+        <section class="why-us">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>WHY DHARA</span>
+
+                    <h2>Why Families Trust DHARA</h2>
+
+                    <p>
+                        We create cleaning products that are powerful, safe,
+                        and environmentally responsible.
+                    </p>
+
+                </div>
+
+                <div class="why-grid">
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            🌿
+                        </div>
+
+                        <h3>100% Plant Based</h3>
+
+                        <p>
+
+                            Natural ingredients that are safe for your family
+                            and gentle on the environment.
+
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            🧪
+                        </div>
+
+                        <h3>Chemical Free</h3>
+
+                        <p>
+
+                            No harmful chemicals.
+                            Only effective natural formulations.
+
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            ♻️
+                        </div>
+
+                        <h3>Eco Friendly</h3>
+
+                        <p>
+
+                            Sustainable packaging and biodegradable ingredients.
+
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            🚚
+                        </div>
+
+                        <h3>Fast Delivery</h3>
+
+                        <p>
+
+                            Quick and reliable delivery across India.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TESTIMONIALS ================= -->
+
+        <section class="testimonials">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <span>TESTIMONIALS</span>
+
+                    <h2>What Our Customers Say</h2>
+
+                    <p>
+                        Thousands of families trust DHARA every day.
+                    </p>
+
+                </div>
+
+                <div class="testimonial-grid">
+
+                    <div class="testimonial-card">
+
+                        <div class="stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+
+                        <p>
+
+                            "The floor cleaner smells amazing and cleans
+                            better than any chemical cleaner we have used."
+
+                        </p>
+
+                        <div class="customer">
+
+                            <img src="{% static 'images/testimonials/customer.png' %}" alt="">
+
+                            <div>
+
+                                <h4>Priya Sharma</h4>
+
+                                <span>Pune, Maharashtra</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="testimonial-card">
+
+                        <div class="stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+
+                        <p>
+
+                            "Completely switched to DHARA.
+                            Safe for my kids and pets."
+
+                        </p>
+
+                        <div class="customer">
+
+                            <img src="{% static 'images/testimonials/customer.png' %}" alt="">
+
+                            <div>
+
+                                <h4>Rahul Patil</h4>
+
+                                <span>Nashik, Maharashtra</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="testimonial-card">
+
+                        <div class="stars">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+
+                        <p>
+
+                            "Excellent packaging, quick delivery,
+                            and outstanding quality."
+
+                        </p>
+
+                        <div class="customer">
+
+                            <img src="{% static 'images/testimonials/customer.png' %}" alt="">
+
+                            <div>
+
+                                <h4>Neha Joshi</h4>
+
+                                <span>Mumbai, Maharashtra</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= NEWSLETTER ================= -->
+
+        <section class="newsletter">
+
+            <div class="container newsletter-container">
+
+                <div class="newsletter-content">
+
+                    <h2>
+
+                        Get Exclusive Offers &
+                        Healthy Living Tips
+
+                    </h2>
+
+                    <p>
+
+                        Subscribe to receive product launches,
+                        discounts and eco-friendly cleaning tips.
+
+                    </p>
+
+                </div>
+
+                <form class="newsletter-form">
+
+                    <input type="email" placeholder="Enter your email address">
+
+                    <button>
+
+                        Subscribe
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+{% endblock %}

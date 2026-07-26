@@ -1,0 +1,219 @@
+/* ===========================
+        HERO SECTION
+=========================== */
+
+.hero{
+
+    min-height:90vh;
+
+    display:flex;
+    align-items:center;
+
+    background:linear-gradient(135deg,#F6FFF6,#ECF8EC);
+
+}
+
+.hero-container{
+
+    width:90%;
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    align-items:center;
+
+    gap:70px;
+
+}
+
+.hero-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.hero-tag{
+
+    display:inline-block;
+
+    width:fit-content;
+
+    padding:10px 22px;
+
+    border-radius:50px;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    font-weight:600;
+
+    margin-bottom:30px;
+
+}
+
+.hero h1{
+
+    font-size:68px;
+
+    line-height:1.1;
+
+    font-weight:800;
+
+    color:#222;
+
+    margin-bottom:25px;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    color:#666;
+
+    line-height:1.8;
+
+    max-width:550px;
+
+    margin-bottom:40px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:60px;
+
+}
+
+.primary-btn{
+
+    background:#2E7D32;
+
+    color:white;
+
+    padding:18px 42px;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+    background:#1B5E20;
+
+    transform:translateY(-4px);
+
+}
+
+.secondary-btn{
+
+    border:2px solid #2E7D32;
+
+    color:#2E7D32;
+
+    padding:18px 42px;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.secondary-btn:hover{
+
+    background:#2E7D32;
+
+    color:white;
+
+}
+
+.hero-stats{
+
+    display:flex;
+
+    gap:70px;
+
+}
+
+.hero-stats h2{
+
+    color:#2E7D32;
+
+    font-size:42px;
+
+    margin-bottom:6px;
+
+}
+
+.hero-stats p{
+
+    margin:0;
+
+    font-size:16px;
+
+    color:#666;
+
+}
+
+.hero-right{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.hero-right img{
+
+    width:100%;
+
+    max-width:600px;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}

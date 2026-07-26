@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="container">
+
+        <h1 class="page-title">Checkout</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="checkout-wrapper">
+
+                <!-- Left Side -->
+
+                <div class="checkout-form">
+
+                    <h2>Shipping Details</h2>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea name="address" rows="4" required></textarea>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="form-group">
+
+                            <label>City</label>
+
+                            <input type="text" name="city" required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>State</label>
+
+                            <input type="text" name="state" required>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Pincode</label>
+
+                        <input type="text" name="pincode" required>
+
+                    </div>
+
+                </div>
+
+                <!-- Right Side -->
+
+                <div class="order-summary">
+
+                    <h2>Order Summary</h2>
+
+                    {% for item in cart_items %}
+
+                    <div class="summary-item">
+
+                        <span>
+
+                            {{ item.product.name }}
+
+                            × {{ item.quantity }}
+
+                        </span>
+
+                        <strong>
+
+                            ₹{{ item.product.price }}
+
+                        </strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="summary-total">
+
+                        <span>Total</span>
+
+                        <strong>₹{{ total }}</strong>
+
+                    </div>
+
+                    <button type="submit" class="place-order-btn">
+
+                        Place Order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

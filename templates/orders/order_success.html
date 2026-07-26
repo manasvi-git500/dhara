@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="container">
+
+        <div class="success-card">
+
+            <div class="success-icon">
+                ✅
+            </div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>
+
+                Thank you for shopping with DHARA.
+
+            </p>
+
+            <h3>
+
+                Order #{{ order.id }}
+
+            </h3>
+
+            <p>
+
+                Total Amount :
+                <strong>₹{{ order.total_amount }}</strong>
+
+            </p>
+
+            <div class="success-buttons">
+
+                <a href="{% url 'my_orders' %}" class="btn-primary">
+
+                    My Orders
+
+                </a>
+
+                <a href="{% url 'shop' %}" class="btn-outline">
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

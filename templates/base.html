@@ -1,0 +1,224 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DHARA | Natural Cleaning Products</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+    <link rel="stylesheet" href="{% static 'css/buttons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+    <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/why.css' %}">
+    <link rel="stylesheet" href="{% static 'css/testimonials.css' %}">
+    <link rel="stylesheet" href="{% static 'css/newsletter.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cards.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/logos/logo.svg' %}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="navbar-container">
+
+            <!-- Logo -->
+            <a href="/" class="logo">
+                <img src="{% static 'images/logos/logo.svg' %}" alt="DHARA Logo">
+                <h2>DHARA</h2>
+            </a>
+
+            <!-- Everything on the right -->
+            <div class="navbar-right">
+
+                <!-- Menu -->
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{% url 'shop' %}">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+
+                <!-- Icons + Auth -->
+                <div class="nav-actions">
+
+                    <!-- Search -->
+                    <a href="{% url 'shop' %}" class="icon-btn">
+                        <i data-lucide="search"></i>
+                    </a>
+
+                    <a href="{% url 'wishlist' %}" class="cart-btn">
+
+                        <i data-lucide="heart"></i>
+
+                        {% if wishlist_count %}
+                        <span>{{ wishlist_count }}</span>
+                        {% endif %}
+
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="{% url 'cart' %}" class="cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+
+                        {% if cart_count %}
+                        <span>{{ cart_count }}</span>
+                        {% endif %}
+                    </a>
+
+                    {% if user.is_authenticated %}
+
+                    <a href="{% url 'profile' %}" class="login-btn">
+                        {{ user.first_name|default:user.username }}
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="signup-btn">
+                        Logout
+                    </a>
+
+                    {% else %}
+
+                    <a href="{% url 'login' %}" class="login-btn">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="signup-btn">
+                        Sign Up
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+    <!-- ================= PAGE CONTENT ================= -->
+
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <h2>DHARA</h2>
+
+                <p>
+
+                    Premium natural cleaning products from
+                    Godavari Biotech.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li><a href="/">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Support</h3>
+
+                <ul>
+
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3>Contact</h3>
+
+                <p>Godavari Biotech</p>
+                <p>Nashik, Maharashtra</p>
+                <p>support@dhara.in</p>
+                <p>+91 XXXXX XXXXX</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 DHARA. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script src="{% static 'js/product_detail.js' %}"></script>
+
+</body>
+
+</html>

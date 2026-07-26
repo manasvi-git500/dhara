@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="shop-page">
+
+    <div class="container">
+
+        <!-- Shop Header -->
+
+        <div class="shop-header">
+
+            <h1>Shop</h1>
+
+            <p>
+                Discover our eco-friendly cleaning products made with natural ingredients.
+            </p>
+
+        </div>
+
+        <!-- Search & Filters -->
+
+        <form method="GET" class="shop-filters">
+
+            <!-- Search -->
+
+            <input type="text" name="search" placeholder="Search products..." value="{{ search|default_if_none:'' }}">
+
+            <!-- Categories -->
+
+            <select name="category">
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for category in categories %}
+
+                <option value="{{ category.slug }}" {% if selected_category and selected_category.slug == category.slug %}
+                    selected {% endif %}>
+
+                    {{ category.name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- Sort -->
+
+            <select name="sort">
+
+                <option value="newest" {% if sort == "newest" %}selected{% endif %}>
+                    Newest
+                </option>
+
+                <option value="price_low" {% if sort == "price_low" %} selected {% endif %}>
+                    Price : Low → High
+                </option>
+
+                <option value="price_high" {% if sort == "price_high" %} selected {% endif %}>
+                    Price : High → Low
+                </option>
+
+                <option value="name" {% if sort == "name" %} selected {% endif %}>
+                    Name
+                </option>
+
+            </select>
+
+            <button class="btn btn-primary">
+
+                Search
+
+            </button>
+
+        </form>
+
+        <!-- Products -->
+
+        <div class="shop-grid">
+
+            {% for product in products %}
+
+            <div class="shop-card">
+
+                <a href="{% url 'product_detail' product.slug %}">
+
+                    <div class="shop-image">
+
+                        {% if product.image %}
+
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                        {% else %}
+
+                        <div class="placeholder">
+
+                            Placeholder
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </a>
+
+                <div class="shop-card-body">
+
+                    <span class="shop-category">
+
+                        {{ product.category.name }}
+
+                    </span>
+
+                    <h3>
+
+                        {{ product.name }}
+
+                    </h3>
+
+                    <p>
+
+                        {{ product.short_description }}
+
+                    </p>
+
+                    <div class="shop-price">
+
+                        {% if product.discount_price %}
+
+                        <span class="discount-price">
+
+                            ₹{{ product.discount_price }}
+
+                        </span>
+
+                        <span class="original-price">
+
+                            ₹{{ product.price }}
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="discount-price">
+
+                            ₹{{ product.price }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">
+
+                        View Product
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <h2>No Products Found</h2>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Pagination -->
+
+    {% if products.has_other_pages %}
+
+    <div class="pagination">
+
+        {% if products.has_previous %}
+
+        <a href="?page={{ products.previous_page_number }}">
+
+            ← Previous
+
+        </a>
+
+        {% endif %}
+
+        <span>
+
+            Page {{ products.number }} of {{ products.paginator.num_pages }}
+
+        </span>
+
+        {% if products.has_next %}
+
+        <a href="?page={{ products.next_page_number }}">
+
+            Next →
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="wishlist-page">
+
+    <div class="container">
+
+        <h1 class="page-title">❤️ My Wishlist</h1>
+
+        {% if wishlist_items %}
+
+        <div class="wishlist-wrapper">
+
+            <div class="wishlist-products">
+
+                {% for item in wishlist_items %}
+
+                <div class="wishlist-card">
+
+                    <div class="wishlist-image">
+
+                        {% if item.product.image %}
+                        <div class="wishlist-image">
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        </div>
+                        {% else %}
+                        <div class="wishlist-image placeholder">
+                            <span>No Image</span>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="wishlist-info">
+
+                        <h3>
+                            <a href="{% url 'product_detail' item.product.slug %}">
+                                {{ item.product.name }}
+                            </a>
+                        </h3>
+
+                        <p>{{ item.product.category.name }}</p>
+
+                        <div class="price">
+
+                            ₹{{ item.product.price }}
+
+                        </div>
+
+                        {% if item.product.stock > 0 %}
+
+                        <span class="stock-badge">
+                            ✓ In Stock
+                        </span>
+
+                        {% else %}
+
+                        <span class="stock out-stock">
+
+                            Out of Stock
+
+                        </span>
+
+                        {% endif %}
+
+                        <div class="wishlist-actions">
+
+                            <a href="{% url 'product_detail' item.product.slug %}" class="view-btn">
+
+                                View Product
+
+                            </a>
+
+                            <a href="{% url 'add_to_cart' item.product.id %}" class="cart-btn">
+
+                                Add to Cart
+
+                            </a>
+
+                            <a href="{% url 'remove_from_wishlist' item.product.id %}" class="remove-btn">
+
+                                Remove
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="wishlist-summary">
+
+                <h2>Wishlist Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Total Products</span>
+
+                    <strong>{{ wishlist_items|length }}</strong>
+
+                </div>
+
+                <a href="{% url 'clear_wishlist' %}" class="btn-primary full-btn">
+
+                    Clear Wishlist
+
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-cart">
+
+            <h2>Your Wishlist is Empty</h2>
+
+            <p>Save products here for later.</p>
+
+            <a href="{% url 'shop' %}" class="btn-primary">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

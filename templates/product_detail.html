@@ -1,0 +1,537 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="product-page">
+
+    <div class="container">
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <span>/</span>
+
+            <a href="{% url 'shop' %}">Shop</a>
+
+            <span>/</span>
+
+            <span>{{ product.category.name }}</span>
+
+            <span>/</span>
+
+            <strong>{{ product.name }}</strong>
+
+        </div>
+
+        <!-- Product -->
+
+        <div class="product-wrapper">
+
+            <!-- Left -->
+
+            <div class="product-gallery">
+
+                <div class="main-product-image">
+
+                    {% if product.image %}
+
+                    <img id="mainImage" src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                    {% else %}
+
+                    <img id="mainImage" src="{% static 'images/no-image.png' %}" alt="No Image">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="thumbnail-gallery">
+
+                    {% if product.image %}
+
+                    <img src="{{ product.image.url }}" class="thumb active-thumb" onclick="changeImage(this)">
+
+                    {% endif %}
+
+                    {% for image in product.images.all %}
+
+                    <img src="{{ image.image.url }}" class="thumb" onclick="changeImage(this)">
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="product-info">
+
+                <span class="category-tag">
+
+                    {{ product.category.name }}
+
+                </span>
+
+                <h1>
+
+                    {{ product.name }}
+
+                </h1>
+
+                <div class="product-rating">
+
+                    <div class="stars">
+
+                        ★★★★★
+
+                    </div>
+
+                    <span class="rating-text">
+
+                        No reviews yet
+
+                    </span>
+
+                </div>
+
+                <p class="short-description">
+
+                    {{ product.short_description }}
+
+                </p>
+
+                <div class="price-box">
+
+                    {% if product.discount_price %}
+
+                    <span class="discount-price">
+
+                        ₹{{ product.discount_price }}
+
+                    </span>
+
+                    <span class="original-price">
+
+                        ₹{{ product.price }}
+
+                    </span>
+
+                    <span class="discount-badge">
+
+                        SALE
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="discount-price">
+
+                        ₹{{ product.price }}
+
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="product-meta">
+
+                    <div class="meta-row">
+                        <span>Manufacturer</span>
+                        <strong>{{ product.manufacturer }}</strong>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>Category</span>
+                        <strong>{{ product.category.name }}</strong>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>Weight</span>
+                        <strong>{{ product.weight }} kg</strong>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>SKU</span>
+                        <strong>{{ product.sku }}</strong>
+                    </div>
+
+                </div>
+
+                {% if product.stock > 0 %}
+
+                <span class="stock-badge in-stock">
+
+                    In Stock ({{ product.stock }})
+
+                </span>
+
+                {% else %}
+
+                <span class="stock-badge out-stock">
+
+                    Out of Stock
+
+                </span>
+
+                {% endif %}
+
+                <!-- Quantity -->
+
+                <div class="quantity-section">
+
+                    <label>
+
+                        Quantity
+
+                    </label>
+
+                    <div class="quantity-box">
+
+                        <button type="button" onclick="decreaseQuantity()">
+
+                            −
+
+                        </button>
+
+                        <input id="quantity" type="number" value="1" min="1" readonly>
+
+                        <button type="button" onclick="increaseQuantity()">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <form action="{% url 'add_to_cart' product.id %}" method="POST">
+
+                    {% csrf_token %}
+
+                    {% if product.stock > 0 %}
+
+                    <form action="{% url 'add_to_cart' product.id %}" method="POST">
+
+                        {% csrf_token %}
+
+                        <button class="primary-btn add-cart-btn">
+
+                            Add To Cart
+
+                        </button>
+
+                        {% if user.is_authenticated %}
+
+                        {% if is_in_wishlist %}
+
+                        <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn remove">
+
+                            ❤️ Remove from Wishlist
+
+                        </a>
+
+                        {% else %}
+
+                        <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn">
+
+                            🤍 Add to Wishlist
+
+                        </a>
+
+                        {% endif %}
+
+                        {% else %}
+
+                        <a href="{% url 'login' %}" class="wishlist-btn">
+
+                            🤍 Login to Wishlist
+
+                        </a>
+
+                        {% endif %}
+
+
+                    </form>
+
+                    {% else %}
+
+                    <button class="primary-btn" disabled>
+
+                        Out of Stock
+
+                    </button>
+
+                    {% endif %}
+
+                </form>
+
+                <div class="product-features">
+
+                    <div class="feature-item">
+
+                        🚚
+
+                        <div>
+
+                            <h4>Free Delivery</h4>
+
+                            <p>On orders above ₹499</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        🔒
+
+                        <div>
+
+                            <h4>Secure Payment</h4>
+
+                            <p>100% Secure Checkout</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        🌿
+
+                        <div>
+
+                            <h4>Natural Ingredients</h4>
+
+                            <p>No Harmful Chemicals</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature-item">
+
+                        ↩
+
+                        <div>
+
+                            <h4>Easy Returns</h4>
+
+                            <p>7 Day Return Policy</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="delivery-box">
+
+                    <div class="delivery-item">
+
+                        🚚
+
+                        <div>
+
+                            <h4>Free Shipping</h4>
+
+                            <p>Orders above ₹499</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="delivery-item">
+
+                        🔒
+
+                        <div>
+
+                            <h4>Secure Payments</h4>
+
+                            <p>Powered by Razorpay</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="delivery-item">
+
+                        🌿
+
+                        <div>
+
+                            <h4>Natural Ingredients</h4>
+
+                            <p>Eco-friendly products</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="delivery-item">
+
+                        ↩
+
+                        <div>
+
+                            <h4>Easy Returns</h4>
+
+                            <p>Within 7 days</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="description-section">
+
+            <h2>
+
+                Product Description
+
+            </h2>
+
+            <p>
+
+                {{ product.description }}
+
+            </p>
+
+        </div>
+
+        <div class="product-specifications">
+
+            <h2>Specifications</h2>
+
+            <table>
+
+                <tr>
+                    <td>Manufacturer</td>
+                    <td>{{ product.manufacturer }}</td>
+                </tr>
+
+                <tr>
+                    <td>Package Size</td>
+                </tr>
+
+                <tr>
+                    <td>Weight</td>
+                    <td>{{ product.weight }} kg</td>
+                </tr>
+
+                <tr>
+                    <td>SKU</td>
+                    <td>{{ product.sku }}</td>
+                </tr>
+
+                <tr>
+                    <td>Category</td>
+                    <td>{{ product.category.name }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Related Products -->
+
+        <div class="related-products">
+
+            <h2>Related Products</h2>
+
+            <div class="related-grid">
+
+                {% for item in related_products %}
+
+                <div class="product-card">
+
+                    <a href="{% url 'product_detail' item.slug %}">
+
+                        <div class="product-image">
+
+                            {% if item.image %}
+
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+
+                            {% else %}
+
+                            <div class="placeholder">
+
+                                Product Image
+
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </a>
+
+                    <div class="product-info">
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p>{{ item.short_description }}</p>
+
+                        <div class="price">
+
+                            {% if item.discount_price %}
+
+                            <span class="new-price">
+                                ₹{{ item.discount_price }}
+                            </span>
+
+                            <span class="old-price">
+                                ₹{{ item.price }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="new-price">
+                                ₹{{ item.price }}
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <a href="{% url 'product_detail' item.slug %}" class="btn btn-primary">
+
+                            View Product
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p>No related products found.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

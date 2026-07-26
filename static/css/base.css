@@ -1,0 +1,317 @@
+/* ===========================
+   DHARA DESIGN SYSTEM
+=========================== */
+
+:root{
+
+    --primary:#2E7D32;
+    --primary-dark:#1B5E20;
+    --secondary:#66BB6A;
+    --accent:#F9A825;
+
+    --bg:#F8FAF7;
+    --surface:#FFFFFF;
+    --surface-2:#F1F5F3;
+
+    --text:#263238;
+    --text-light:#607D8B;
+
+    --border:#E0E6E3;
+
+    --shadow-sm:0 2px 8px rgba(0,0,0,.04);
+    --shadow-md:0 8px 24px rgba(0,0,0,.08);
+    --shadow-lg:0 18px 40px rgba(0,0,0,.12);
+
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+
+    --transition:.25s ease;
+}
+
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    line-height:1.6;
+
+    padding-top:85px;
+}
+
+/* Layout */
+
+.container{
+
+    width:min(92%, 1400px);
+
+    margin:auto;
+}
+
+/* Typography */
+
+h1,h2,h3,h4,h5,h6{
+    color:var(--text);
+    line-height:1.2;
+}
+
+h1{
+    font-size:clamp(2.5rem, 5vw, 4.5rem);
+    font-weight:800;
+}
+
+h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    font-weight:700;
+}
+
+h3{
+    font-size:1.4rem;
+    font-weight:600;
+}
+
+p{
+    color:var(--text-light);
+}
+
+/* Links */
+
+a{
+    text-decoration:none;
+    color:inherit;
+    transition:var(--transition);
+}
+
+/* Images */
+
+img{
+    width:100%;
+    display:block;
+}
+
+/* Sections */
+
+section{
+    padding:80px 0;
+}
+
+/* Buttons */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:14px 28px;
+
+    border-radius:var(--radius-sm);
+
+    font-weight:600;
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+    box-shadow:var(--shadow-sm);
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-md);
+}
+
+.btn-secondary{
+    background:transparent;
+    color:var(--primary);
+    border:2px solid var(--primary);
+}
+
+.btn-secondary:hover{
+    background:var(--primary);
+    color:white;
+}
+
+/* Cards */
+
+.card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);
+    transition:var(--transition);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-md);
+}
+
+/* Product Card */
+
+.product-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    transition:var(--transition);
+    box-shadow:var(--shadow-sm);
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-lg);
+}
+
+.product-card img{
+    aspect-ratio:1/1;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:20px;
+}
+
+.product-info h3{
+    font-size:1.1rem;
+    margin-bottom:8px;
+}
+
+.price{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0 16px;
+}
+
+.new-price{
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--primary);
+}
+
+.old-price{
+    color:#9E9E9E;
+    text-decoration:line-through;
+}
+
+/* Inputs */
+
+input,textarea,select{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    font-family:inherit;
+    font-size:1rem;
+    background:var(--surface);
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    outline:none;
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(46,125,50,.12);
+}
+
+/* Utilities */
+
+.text-center{
+    text-align:center;
+}
+
+.mt-2{
+    margin-top:16px;
+}
+
+.mt-3{
+    margin-top:24px;
+}
+
+.mt-4{
+    margin-top:32px;
+}
+
+.mb-2{
+    margin-bottom:16px;
+}
+
+.mb-3{
+    margin-bottom:24px;
+}
+
+.mb-4{
+    margin-bottom:32px;
+}
+
+/* Grid */
+
+.grid{
+    display:grid;
+    gap:24px;
+}
+
+.grid-2{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.grid-3{
+    grid-template-columns:repeat(3,1fr);
+}
+
+.grid-4{
+    grid-template-columns:repeat(4,1fr);
+}
+
+/* Responsive */
+
+@media (max-width:992px){
+
+    .grid-4{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid-3{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media (max-width:640px){
+
+    section{
+        padding:56px 0;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4{
+        grid-template-columns:1fr;
+    }
+
+    .btn{
+        width:100%;
+    }
+}

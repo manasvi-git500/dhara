@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:120px 0; text-align:center;">
+
+    <h1>Complete Your Payment</h1>
+
+    <p>Order #{{ order.id }}</p>
+
+    <button id="rzp-button" class="place-order-btn">
+
+        Pay ₹{{ order.total_amount }}
+
+    </button>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+    var options = {
+
+        "key": "{{ razorpay_key }}",
+
+        "amount": "{{ amount }}",
+
+        "currency": "INR",
+
+        "name": "DHARA",
+
+        "description": "Natural Cleaning Products",
+
+        "order_id": "{{ razorpay_order.id }}",
+
+        handler: function (response) {
+
+            console.log(response);
+
+            window.location.href =
+                "{% url 'payment_success' order.id %}" +
+                "?order_id=" + response.razorpay_order_id +
+                "&payment_id=" + response.razorpay_payment_id +
+                "&signature=" + response.razorpay_signature;
+        },
+
+        "theme": {
+
+            "color": "#2E7D32"
+
+        },
+
+        modal: {
+            ondismiss: function () {
+                alert("Payment popup closed");
+                console.log("Popup closed");
+            }
+        },
+    };
+
+    var rzp = new Razorpay(options);
+
+    rzp.on('payment.failed', function (response) {
+
+        console.log(response.error);
+
+        alert("Payment Failed");
+
+    });
+
+    document.getElementById("rzp-button").onclick = function (e) {
+
+        rzp.open();
+
+        e.preventDefault();
+
+    }
+
+</script>
+
+{% endblock %}
