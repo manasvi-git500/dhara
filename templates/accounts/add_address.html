@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:120px 0; max-width:700px;">
+
+    <h2>Add Address</h2>
+    
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-success">
+            Save Address
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

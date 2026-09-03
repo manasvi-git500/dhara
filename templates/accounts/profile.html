@@ -2,22 +2,174 @@
 
 {% block content %}
 
-<div class="container" style="padding:80px 0;">
+<section class="dashboard-section">
 
-    <h1>My Profile</h1>
+    <div class="container dashboard-container">
 
-    <p>Name : {{ request.user.get_full_name }}</p>
+        <!-- Sidebar -->
 
-    <p>Username : {{ request.user.username }}</p>
+        <div class="dashboard-sidebar">
 
-    <p>Email : {{ request.user.email }}</p>
+            <h2>My Account</h2>
 
-    <p>Phone : {{ request.user.phone }}</p>
+            <ul>
 
-    <a href="{% url 'edit_profile' %}">
-        Edit Profile
-    </a>
+                <li>
+                    <a href="{% url 'dashboard' %}">
+                        Dashboard
+                    </a>
+                </li>
 
-</div>
+                <li>
+                    <a href="{% url 'profile' %}" class="active">
+                        Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'change_password' %}">
+                        Change Password
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'my_orders' %}">
+                        My Orders
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'wishlist' %}">
+                        Wishlist
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="dashboard-content">
+
+            <h1>My Profile</h1>
+
+            <div class="profile-card">
+
+                <div class="profile-image">
+
+                    {% if user.profile_image %}
+
+                    <img src="{{ user.profile_image.url }}" alt="Profile">
+
+                    {% else %}
+
+                    <img src="https://via.placeholder.com/150" alt="Profile">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="profile-row">
+
+                        <strong>First Name</strong>
+
+                        <span>{{ user.first_name }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Last Name</strong>
+
+                        <span>{{ user.last_name }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Username</strong>
+
+                        <span>{{ user.username }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Email</strong>
+
+                        <span>{{ user.email }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Phone</strong>
+
+                        <span>{{ user.phone }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Date of Birth</strong>
+
+                        <span>{{ user.date_of_birth }}</span>
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Email Status</strong>
+
+                        {% if user.is_verified %}
+
+                        <span style="color:green;">
+                            Verified ✅
+                        </span>
+
+                        {% else %}
+
+                        <span style="color:red;">
+                            Not Verified
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="profile-row">
+
+                        <strong>Joined</strong>
+
+                        <span>{{ user.date_joined|date:"d M Y" }}</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <a href="{% url 'edit_profile' %}" class="primary-btn">
+
+                Edit Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 {% endblock %}

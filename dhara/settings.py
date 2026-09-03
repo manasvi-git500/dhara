@@ -36,7 +36,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
+    
+    'rest_framework',
+    'api',
     'core',
     'accounts',
     'products',
@@ -44,6 +46,7 @@ INSTALLED_APPS = [
     'wishlist',
     'orders',
     'reviews',
+    'admin_panel',
 ]
 
 MIDDLEWARE = [
@@ -97,9 +100,6 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
     },
     {
@@ -147,3 +147,21 @@ LOGOUT_REDIRECT_URL = "home"
 RAZORPAY_KEY_ID = "rzp_test_TG5cONbsp8jag8"
 
 RAZORPAY_KEY_SECRET = "x4n9J6vWKlbcb2Fpzl3V8Dh1"
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = "smtp.gmail.com"
+
+EMAIL_PORT = 587
+
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = config("EMAIL_HOST_USER")
+
+EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD")
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+SITE_DOMAIN = config("SITE_DOMAIN")
+
+RAZORPAY_WEBHOOK_SECRET = config("RAZORPAY_WEBHOOK_SECRET")

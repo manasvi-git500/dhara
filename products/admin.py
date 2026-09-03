@@ -3,10 +3,10 @@ from django.utils.html import format_html
 
 from .models import Category, Product, ProductImage
 
-
 # -------------------------
 # Product Images Inline
 # -------------------------
+
 
 class ProductImageInline(admin.TabularInline):
     model = ProductImage
@@ -17,6 +17,7 @@ class ProductImageInline(admin.TabularInline):
 # Category Admin
 # -------------------------
 
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
 
@@ -26,22 +27,17 @@ class CategoryAdmin(admin.ModelAdmin):
         "created_at",
     )
 
-    list_filter = (
-        "is_active",
-    )
+    list_filter = ("is_active",)
 
-    search_fields = (
-        "name",
-    )
+    search_fields = ("name",)
 
-    prepopulated_fields = {
-        "slug": ("name",)
-    }
+    prepopulated_fields = {"slug": ("name",)}
 
 
 # -------------------------
 # Product Admin
 # -------------------------
+
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
@@ -55,6 +51,8 @@ class ProductAdmin(admin.ModelAdmin):
         "is_available",
         "is_featured",
     )
+
+    list_display_links = ("name",)
 
     list_filter = (
         "category",
@@ -74,9 +72,7 @@ class ProductAdmin(admin.ModelAdmin):
         "is_featured",
     )
 
-    prepopulated_fields = {
-        "slug": ("name",)
-    }
+    prepopulated_fields = {"slug": ("name",)}
 
     inlines = [
         ProductImageInline,
@@ -88,7 +84,7 @@ class ProductAdmin(admin.ModelAdmin):
 
             return format_html(
                 '<img src="{}" width="60" height="60" style="border-radius:8px;">',
-                obj.image.url
+                obj.image.url,
             )
 
         return "-"
@@ -100,6 +96,7 @@ class ProductAdmin(admin.ModelAdmin):
 # Product Image Admin
 # -------------------------
 
+
 @admin.register(ProductImage)
 class ProductImageAdmin(admin.ModelAdmin):
 
@@ -108,6 +105,4 @@ class ProductImageAdmin(admin.ModelAdmin):
         "is_primary",
     )
 
-    list_filter = (
-        "is_primary",
-    )
+    list_filter = ("is_primary",)

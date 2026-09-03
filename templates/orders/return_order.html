@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="container">
+
+        <div class="order-detail-card">
+
+            <h2>Return Order</h2>
+
+            <hr>
+
+            <p>
+
+                <strong>Order #{{ order.id }}</strong>
+
+            </p>
+
+            <p>
+
+                Please let us know why you would like to return this order.
+
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>
+
+                    <strong>Reason for Return</strong>
+
+                </label>
+
+                <textarea
+                    name="reason"
+                    rows="5"
+                    class="form-control"
+                    placeholder="Example: Received damaged product, Wrong item delivered, Product quality issue..."
+                    required></textarea>
+
+                <br>
+
+                <button
+                    type="submit"
+                    class="btn btn-warning">
+
+                    Submit Return Request
+
+                </button>
+
+                <a
+                    href="{% url 'order_detail' order.id %}"
+                    class="btn btn-secondary">
+
+                    Back to Order
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

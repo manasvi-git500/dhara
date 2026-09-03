@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container dashboard-container">
+
+        <!-- Sidebar -->
+
+        <div class="dashboard-sidebar">
+
+            <h2>My Account</h2>
+
+            <ul>
+
+                <li><a class="active" href="{% url 'dashboard' %}">Dashboard</a></li>
+
+                <li><a href="{% url 'profile' %}">Profile</a></li>
+
+                <li><a href="{% url 'change_password' %}">Change Password</a></li>
+
+                <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+
+                <li><a href="{% url 'address_list' %}">Addresses</a></li>
+
+                <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Content -->
+
+        <div class="dashboard-content">
+
+            <h1>Welcome, {{ request.user.first_name|default:request.user.username }} 👋</h1>
+
+            <p>
+
+                Member since {{ request.user.date_joined|date:"F Y" }}
+
+            </p>
+
+            <br>
+
+            <!-- Stats -->
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <h2>{{ total_orders }}</h2>
+
+                    <p>Total Orders</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <h2>{{ wishlist_count }}</h2>
+
+                    <p>Wishlist</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <h2>{{ reviews_count }}</h2>
+
+                    <p>Reviews</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <h2>{{ address_count }}</h2>
+
+                    <p>Addresses</p>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <!-- Recent Orders -->
+
+            <h2>Recent Orders</h2>
+
+            {% if recent_orders %}
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                        <th>Total</th>
+
+                        <th></th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+
+                    <tr>
+
+                        <td>#{{ order.id }}</td>
+
+                        <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                        <td>{{ order.status }}</td>
+
+                        <td>₹{{ order.total_amount }}</td>
+
+                        <td>
+
+                            <a class="dashboard-btn" href="{% url 'order_detail' order.id %}">
+
+                                View
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p>You haven't placed any orders yet.</p>
+
+            {% endif %}
+
+            <br><br>
+
+            <!-- Default Address -->
+
+            <h2>Default Address</h2>
+
+            {% if default_address %}
+
+            <div class="profile-card">
+
+                <p><strong>{{ default_address.full_name }}</strong></p>
+
+                <p>{{ default_address.phone }}</p>
+
+                <p>{{ default_address.address }}</p>
+
+                <p>
+
+                    {{ default_address.city }},
+
+                    {{ default_address.state }}
+
+                    -
+
+                    {{ default_address.pincode }}
+
+                </p>
+
+                <br>
+
+                <a href="{% url 'address_list' %}" class="dashboard-btn">
+
+                    Manage Addresses
+
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>No address added.</p>
+
+            <a href="{% url 'add_address' %}" class="dashboard-btn">
+
+                Add Address
+
+            </a>
+
+            {% endif %}
+
+            <br><br>
+
+            <!-- Quick Actions -->
+
+            <h2>Quick Actions</h2>
+
+            <div class="dashboard-cards">
+
+                <a href="{% url 'shop' %}" class="dashboard-card">
+
+                    🛒
+
+                    <p>Continue Shopping</p>
+
+                </a>
+
+                <a href="{% url 'wishlist' %}" class="dashboard-card">
+
+                    ❤️
+
+                    <p>Wishlist</p>
+
+                </a>
+
+                <a href="{% url 'profile' %}" class="dashboard-card">
+
+                    👤
+
+                    <p>Edit Profile</p>
+
+                </a>
+
+                <a href="{% url 'address_list' %}" class="dashboard-card">
+
+                    📍
+
+                    <p>Manage Addresses</p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

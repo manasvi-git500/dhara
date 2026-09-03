@@ -4,6 +4,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from products.models import Product
 from .models import Cart, CartItem
 
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
+
 @login_required
 def cart(request):
 
@@ -116,3 +119,39 @@ def remove_from_cart(request, item_id):
     item.delete()
 
     return redirect("cart")
+
+@login_required
+def ajax_add_to_cart(request, product_id):
+
+    if request.method != "POST":
+        return JsonResponse({"success": False})
+
+    product = get_object_or_404(Product, id=product_id)
+
+    quantity = int(request.POST.get("quantity", 1))
+
+    # Get/Create Cart
+    cart, created = Cart.objects.get_or_create(
+        user=request.user
+    )
+
+    # Get/Create CartItem
+    cart_item, created = CartItem.objects.get_or_create(
+        cart=cart,
+        product=product,
+    )
+
+    if not created:
+        cart_item.quantity += quantity
+    else:
+        cart_item.quantity = quantity
+
+    cart_item.save()
+
+    cart_count = cart.items.count()
+
+    return JsonResponse({
+        "success": True,
+        "message": "Product added to cart!",
+        "cart_count": cart_count,
+    })

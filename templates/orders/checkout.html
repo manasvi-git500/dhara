@@ -15,58 +15,95 @@
 
             <div class="checkout-wrapper">
 
-                <!-- Left Side -->
+                <!-- ================= LEFT SIDE ================= -->
 
                 <div class="checkout-form">
 
-                    <h2>Shipping Details</h2>
+                    <h2>Select Shipping Address</h2>
 
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" name="full_name" required>
-                    </div>
+                    {% if addresses %}
 
-                    <div class="form-group">
-                        <label>Phone Number</label>
-                        <input type="text" name="phone" required>
-                    </div>
+                    {% for address in addresses %}
 
-                    <div class="form-group">
-                        <label>Address</label>
-                        <textarea name="address" rows="4" required></textarea>
-                    </div>
+                    <div class="address-card" style="border:1px solid #ddd;
+                        padding:15px;
+                        margin-bottom:15px;
+                        border-radius:8px;">
 
-                    <div class="row">
+                        <label style="cursor:pointer; display:block;">
 
-                        <div class="form-group">
+                            <input type="radio" name="address_id" value="{{ address.id }}" {% if address.is_default %} checked {% endif %} required>
 
-                            <label>City</label>
+                            <strong>
+                                {{ address.full_name }}
 
-                            <input type="text" name="city" required>
+                                {% if address.is_default %}
+                                <span style="color:green;">
+                                    (Default)
+                                </span>
+                                {% endif %}
+                            </strong>
+
+                            <br>
+
+                            {{ address.phone }}
+
+                            <br>
+
+                            {{ address.address }}
+
+                            <br>
+
+                            {{ address.city }},
+                            {{ address.state }}
+                            -
+                            {{ address.pincode }}
+
+                        </label>
+
+                        <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+
+                            <a href="{% url 'edit_address' address.id %}?next={% url 'checkout' %}"
+                                class="btn btn-primary">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_address' address.id %}?next={% url 'checkout' %}"
+                                class="btn btn-danger" onclick="return confirm('Delete this address?');">
+                                Delete
+                            </a>
+
+                            {% if address.is_default %}
+                            {% else %}
+                            <a href="{% url 'default_address' address.id %}?next={% url 'checkout' %}"
+                                class="btn btn-success">
+                                Make Default
+                            </a>
+                            {% endif %}
 
                         </div>
 
-                        <div class="form-group">
-
-                            <label>State</label>
-
-                            <input type="text" name="state" required>
-
-                        </div>
-
                     </div>
 
-                    <div class="form-group">
+                    {% endfor %}
 
-                        <label>Pincode</label>
+                    {% else %}
 
-                        <input type="text" name="pincode" required>
+                    <p>No saved addresses.</p>
 
-                    </div>
+                    {% endif %}
+
+                    <br>
+
+                    <a href="{% url 'add_address' %}?next={% url 'checkout' %}" class="btn btn-success">
+
+                        + Add New Address
+
+                    </a>
 
                 </div>
 
-                <!-- Right Side -->
+                <!-- ================= RIGHT SIDE ================= -->
 
                 <div class="order-summary">
 
@@ -86,7 +123,7 @@
 
                         <strong>
 
-                            ₹{{ item.product.price }}
+                            ₹{{ item.subtotal }}
 
                         </strong>
 

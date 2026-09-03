@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:80px 0; max-width:900px;">
+
+    <h2>Order #{{ order.id }}</h2>
+
+    <hr>
+
+    <h4>Customer Details</h4>
+
+    <p><strong>Name:</strong> {{ order.full_name }}</p>
+
+    <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+    <p><strong>Address:</strong> {{ order.address }}</p>
+
+    <p><strong>City:</strong> {{ order.city }}, {{ order.state }}</p>
+
+    <hr>
+
+    <h4>Products</h4>
+
+    {% for item in order.items.all %}
+
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+
+        <span>
+
+            {{ item.product.name }}
+
+            × {{ item.quantity }}
+
+        </span>
+
+        <strong>
+
+            ₹{{ item.subtotal }}
+
+        </strong>
+
+    </div>
+
+    {% endfor %}
+
+    <hr>
+
+    <h4>Total Amount</h4>
+
+    <h3>₹{{ order.total_amount }}</h3>
+
+    <hr>
+
+    <h4>Order Status</h4>
+
+    <form method="POST"
+          action="{% url 'update_order_status' order.id %}">
+
+        {% csrf_token %}
+
+        <select name="status" class="form-control">
+
+            {% for value,label in statuses %}
+
+            <option value="{{ value }}"
+                {% if order.status == value %}
+                    selected
+                {% endif %}>
+
+                {{ label }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br>
+
+        <button class="btn btn-success">
+
+            Update Status
+
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h4>Payment Status</h4>
+
+    <p>
+
+        <strong>{{ order.payment_status }}</strong>
+
+    </p>
+
+    <hr>
+
+    <h4>Return Request</h4>
+
+    {% if order.return_requested %}
+
+        <p>
+
+            <strong>Status:</strong>
+
+            {{ order.return_status }}
+
+        </p>
+
+        <p>
+
+            <strong>Reason:</strong>
+
+            {{ order.return_reason }}
+
+        </p>
+
+        {% if order.return_status == "Pending" %}
+
+            <a href="{% url 'approve_return' order.id %}"
+               class="btn btn-success">
+
+                Approve Return
+
+            </a>
+
+            <a href="{% url 'reject_return' order.id %}"
+               class="btn btn-danger">
+
+                Reject Return
+
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <p>No return request submitted.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

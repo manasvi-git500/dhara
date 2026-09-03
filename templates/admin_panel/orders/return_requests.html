@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:60px;">
+
+    <h2>Return Requests</h2>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Order</th>
+
+                <th>Customer</th>
+
+                <th>Reason</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>#{{ order.id }}</td>
+
+                <td>{{ order.full_name }}</td>
+
+                <td>{{ order.return_reason }}</td>
+
+                <td>{{ order.return_status }}</td>
+
+                <td>
+
+                    <form method="POST" action="{% url 'update_return_status' order.id %}">
+
+                        {% csrf_token %}
+
+                        <select name="status" class="form-control">
+
+                            <option>Pending</option>
+
+                            <option>Approved</option>
+
+                            <option>Rejected</option>
+
+                        </select>
+
+                        <br>
+
+                        <button class="btn btn-success">
+
+                            Update
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:80px 0;">
+
+    <h2>Return Requests</h2>
+
+    <br>
+
+    <table class="table table-bordered">
+
+        <thead>
+
+            <tr>
+
+                <th>Order ID</th>
+
+                <th>Customer</th>
+
+                <th>Requested On</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>
+
+                    #{{ order.id }}
+
+                </td>
+
+                <td>
+
+                    {{ order.full_name }}
+
+                </td>
+
+                <td>
+
+                    {{ order.returned_at|date:"d M Y, h:i A" }}
+
+                </td>
+
+                <td>
+
+                    {{ order.return_status }}
+
+                </td>
+
+                <td>
+
+                    <a
+                        href="{% url 'admin_return_detail' order.id %}"
+                        class="btn btn-primary">
+
+                        View
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="5">
+
+                    No return requests found.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

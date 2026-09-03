@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            padding:30px;
+        }
+
+        .card{
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:8px;
+
+            max-width:600px;
+
+            margin:auto;
+
+        }
+
+        h2{
+
+            color:#2E8B57;
+
+        }
+
+        .status{
+
+            background:#2E8B57;
+
+            color:white;
+
+            padding:10px 20px;
+
+            border-radius:5px;
+
+            display:inline-block;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>
+
+DHARA
+
+</h2>
+
+<p>
+
+Hello {{ order.full_name }},
+
+</p>
+
+<p>
+
+Your order
+
+<strong>
+
+#{{ order.id }}
+
+</strong>
+
+has been updated.
+
+</p>
+
+<p>
+
+Current Status
+
+</p>
+
+<div class="status">
+
+{{ order.status }}
+
+</div>
+
+<br><br>
+
+<p>
+
+Order Total
+
+<strong>
+
+₹{{ order.total_amount }}
+
+</strong>
+
+</p>
+
+<p>
+
+Thank you for shopping with DHARA.
+
+</p>
+
+</div>
+
+</body>
+
+</html>

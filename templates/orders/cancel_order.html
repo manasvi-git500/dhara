@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+<div class="container">
+
+<div class="order-detail-card">
+
+<h2>Cancel Order #{{ order.id }}</h2>
+
+<hr>
+
+<p>
+
+Are you sure you want to cancel this order?
+
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label><strong>Reason for Cancellation</strong></label>
+
+<textarea
+
+name="reason"
+
+class="form-control"
+
+rows="5"
+
+required
+
+placeholder="Please tell us why you are cancelling this order..."
+
+></textarea>
+
+<br>
+
+<button
+
+type="submit"
+
+class="btn btn-danger">
+
+Confirm Cancellation
+
+</button>
+
+<a
+
+href="{% url 'order_detail' order.id %}"
+
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container dashboard-container">
+
+        <div class="dashboard-sidebar">
+
+            <h2>My Account</h2>
+
+            <ul>
+
+                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+
+                <li><a href="{% url 'my_orders' %}" class="active">My Orders</a></li>
+
+                <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="dashboard-content">
+
+            <h1>Order #{{ order.id }}</h1>
+
+            <p>
+
+                Placed on {{ order.created_at|date:"d M Y H:i" }}
+
+            </p>
+
+            <hr>
+
+            <h2>Products</h2>
+
+            <table class="dashboard-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Quantity</th>
+
+                        <th>Price</th>
+
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in order.items.all %}
+
+                    <tr>
+                        <td class="order-product">
+
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                            {% else %}
+                            <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                            {% endif %}
+
+                            <div>
+
+                                <a href="{% url 'product_detail' item.product.slug %}">
+                                    {{ item.product.name }}
+                                </a>
+
+                                <small>
+                                    SKU : {{ item.product.sku }}
+                                </small>
+
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            {{ item.quantity }}
+
+                        </td>
+
+                        <td>
+
+                            ₹{{ item.price }}
+
+                        </td>
+
+                        <td>
+                            ₹{{ item.subtotal }}
+                        </td>
+
+                        <td>
+
+                            {% if order.status == "Delivered" %}
+
+                            <a class="dashboard-btn" href="{% url 'product_detail' item.product.slug %}#reviews">
+
+                                ⭐ Review
+
+                            </a>
+
+                            {% else %}
+
+                            <span style="color:#999;">
+                                Available after delivery
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <hr>
+
+            <h2>Shipping Address</h2>
+
+            <p>
+
+                <strong>{{ order.full_name }}</strong>
+
+            </p>
+
+            <p>
+
+                {{ order.address }}
+
+            </p>
+
+            <p>
+
+                {{ order.city }},
+
+                {{ order.state }}
+
+                -
+
+                {{ order.pincode }}
+
+            </p>
+
+            <p>
+
+                Phone :
+
+                {{ order.phone }}
+
+            </p>
+
+            <hr>
+
+            <h2>Payment</h2>
+
+            <p>
+
+                Status :
+
+                <strong>{{ order.payment_status }}</strong>
+
+            </p>
+
+            <p>
+
+                Order Status :
+
+                <strong>{{ order.status }}</strong>
+
+            </p>
+
+            <h2>
+
+                Total :
+
+                ₹{{ order.total_amount }}
+
+            </h2>
+
+            <div class="order-actions">
+
+                <a href="{% url 'shop' %}" class="dashboard-btn">
+                    Continue Shopping
+                </a>
+
+                <a href="{% url 'add_to_cart' order.items.first.product.id %}" class="dashboard-btn secondary">
+                    Buy Again
+                </a>
+
+                <a href="{% url 'download_invoice' order.id %}" class="dashboard-btn invoice-btn">
+
+                    🧾 Download Invoice
+
+                </a>
+
+            </div>
+
+            <hr>
+
+            <!-- Order Progress -->
+
+            <h2>Order Progress</h2>
+
+            <div class="order-timeline">
+
+                <div class="{% if order.status != 'Pending' %}completed{% else %}active{% endif %}">
+                    ✓ Order Placed
+                </div>
+
+                <div
+                    class="{% if order.status == 'Confirmed' or order.status == 'Packed' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+                    ✓ Confirmed
+                </div>
+
+                <div
+                    class="{% if order.status == 'Packed' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+                    ✓ Packed
+                </div>
+
+                <div class="{% if order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+                    ✓ Shipped
+                </div>
+
+                <div class="{% if order.status == 'Delivered' %}completed{% endif %}">
+                    ✓ Delivered
+                </div>
+
+            </div>
+
+        </div> <!-- dashboard-content -->
+
+    </div> <!-- dashboard-container -->
+
+</section>
+
+{% endblock %}

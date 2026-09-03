@@ -5,20 +5,30 @@ from products.models import Product
 
 class Order(models.Model):
 
-    STATUS_CHOICES = [
+    STATUS_CHOICES = (
         ("Pending", "Pending"),
         ("Confirmed", "Confirmed"),
         ("Packed", "Packed"),
         ("Shipped", "Shipped"),
         ("Delivered", "Delivered"),
         ("Cancelled", "Cancelled"),
-    ]
+    )
 
-    PAYMENT_CHOICES = [
+    PAYMENT_CHOICES = (
         ("Pending", "Pending"),
         ("Paid", "Paid"),
         ("Failed", "Failed"),
-    ]
+    )
+
+    RETURN_STATUS = (
+        ("Pending", "Pending"),
+        ("Approved", "Approved"),
+        ("Rejected", "Rejected"),
+    )
+
+    # ==========================
+    # Customer Information
+    # ==========================
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -38,6 +48,10 @@ class Order(models.Model):
 
     pincode = models.CharField(max_length=10)
 
+    # ==========================
+    # Order Information
+    # ==========================
+
     total_amount = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -55,10 +69,15 @@ class Order(models.Model):
         default="Pending",
     )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    estimated_delivery = models.DateField(
+        blank=True,
+        null=True,
+    )
 
-    updated_at = models.DateTimeField(auto_now=True)
-    
+    # ==========================
+    # Razorpay
+    # ==========================
+
     razorpay_order_id = models.CharField(
         max_length=200,
         blank=True,
@@ -77,9 +96,78 @@ class Order(models.Model):
         null=True,
     )
 
+    # ==========================
+    # Timeline
+    # ==========================
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True,
+    )
+
+    confirmed_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    packed_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    shipped_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    delivered_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    # ==========================
+    # Cancellation
+    # ==========================
+
+    cancel_reason = models.TextField(
+        blank=True,
+        null=True,
+    )
+
+    cancelled_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    # ==========================
+    # Return
+    # ==========================
+
+    return_requested = models.BooleanField(
+        default=False,
+    )
+
+    return_reason = models.TextField(
+        blank=True,
+        null=True,
+    )
+
+    returned_at = models.DateTimeField(
+        blank=True,
+        null=True,
+    )
+
+    return_status = models.CharField(
+        max_length=20,
+        choices=RETURN_STATUS,
+        default="Pending",
+    )
+
     def __str__(self):
         return f"Order #{self.id}"
-
 
 class OrderItem(models.Model):
 
@@ -101,6 +189,7 @@ class OrderItem(models.Model):
         decimal_places=2,
     )
 
+    @property
     def subtotal(self):
         return self.quantity * self.price
 

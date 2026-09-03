@@ -154,6 +154,28 @@ section{
     color:white;
 }
 
+.btn-success{
+    background:#2E7D32;
+    color:#fff;
+    box-shadow:var(--shadow-sm);
+}
+
+.btn-success:hover{
+    background:#1B5E20;
+    transform:translateY(-2px);
+}
+
+.btn-danger{
+    background:#D32F2F;
+    color:#fff;
+    box-shadow:var(--shadow-sm);
+}
+
+.btn-danger:hover{
+    background:#B71C1C;
+    transform:translateY(-2px);
+}
+
 /* Cards */
 
 .card{
@@ -314,4 +336,108 @@ select:focus{
     .btn{
         width:100%;
     }
+}
+
+#toast{
+
+position:fixed;
+
+bottom:40px;
+
+right:40px;
+
+background:#2e7d32;
+
+color:white;
+
+padding:15px 25px;
+
+border-radius:10px;
+
+opacity:0;
+
+transform:translateY(20px);
+
+transition:.3s;
+
+z-index:9999;
+
+}
+
+#toast.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+}
+
+.field-error{
+    color:#d32f2f;
+    font-size:14px;
+    margin-top:5px;
+    font-weight:500;
+}
+
+.form-help{
+    display:block;
+    color:#777;
+    font-size:13px;
+    margin-top:4px;
+}
+
+.errorlist{
+    display:none;
+}
+
+/* ==========================
+   Django Messages
+   ========================== */
+
+.messages {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+.message.warning {
+    background: #fff8e1;
+    color: #f57f17;
+    border: 1px solid #ffe082;
+}
+
+.message.info {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #90caf9;
 }

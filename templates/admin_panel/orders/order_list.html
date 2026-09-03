@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:80px 0;">
+
+    <h2>All Orders</h2>
+
+    <br>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Customer</th>
+
+                <th>Total</th>
+
+                <th>Status</th>
+
+                <th>Payment</th>
+
+                <th>Date</th>
+
+                <th></th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>#{{ order.id }}</td>
+
+                <td>{{ order.user.username }}</td>
+
+                <td>₹{{ order.total_amount }}</td>
+
+                <td>{{ order.status }}</td>
+
+                <td>{{ order.payment_status }}</td>
+
+                <td>{{ order.created_at|date:"d M Y" }}</td>
+
+                <td>
+
+                    <a href="{% url 'admin_order_detail' order.id %}"
+
+                       class="btn btn-primary btn-sm">
+
+                        View
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7">
+
+                    No Orders Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

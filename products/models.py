@@ -1,6 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
-
+from django.db.models import Avg
 
 class Category(models.Model):
 
@@ -84,7 +84,17 @@ class Product(models.Model):
         max_length=100,
         default="1 Litre"
     )
-
+    
+    packaged_date = models.DateField(
+        blank=True,
+        null=True,
+    )
+    
+    expiry_date = models.DateField(
+        blank=True,
+        null=True,
+    )
+    
     is_available = models.BooleanField(default=True)
 
     is_featured = models.BooleanField(default=False)
@@ -92,6 +102,24 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     updated_at = models.DateTimeField(auto_now=True)
+    
+    @property
+    def average_rating(self):
+    
+        avg = self.reviews.filter(
+            is_approved=True
+        ).aggregate(
+            Avg("rating")
+        )["rating__avg"]
+    
+        return round(avg,1) if avg else 0
+
+    @property
+    def review_count(self):
+    
+        return self.reviews.filter(
+            is_approved=True
+        ).count()
 
     class Meta:
         verbose_name = "Product"

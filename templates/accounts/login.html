@@ -6,6 +6,20 @@
 
     <h1>Login</h1>
 
+    {% if messages %}
+
+    {% for message in messages %}
+
+    <div class="alert alert-info">
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+
     <form method="POST">
 
         {% csrf_token %}
@@ -15,6 +29,26 @@
         <button type="submit">
             Login
         </button>
+
+        <p style="margin-top:20px;">
+
+            <a href="{% url 'password_reset' %}">
+
+                Forgot Password?
+
+            </a>
+
+        </p>
+
+        <p>
+
+            <a href="{% url 'resend_verification' %}">
+
+                Didn't receive verification email?
+
+            </a>
+
+        </p>
 
     </form>
 

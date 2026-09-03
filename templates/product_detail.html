@@ -3,48 +3,37 @@
 
 {% block content %}
 
-<section class="product-page">
-
+<section class="product-page" data-product-slug="{{ product.slug }}">
     <div class="container">
 
         <!-- Breadcrumb -->
 
         <div class="breadcrumb">
-
             <a href="{% url 'home' %}">Home</a>
-
             <span>/</span>
 
             <a href="{% url 'shop' %}">Shop</a>
-
             <span>/</span>
 
             <span>{{ product.category.name }}</span>
-
             <span>/</span>
 
             <strong>{{ product.name }}</strong>
-
         </div>
 
-        <!-- Product -->
 
         <div class="product-wrapper">
 
-            <!-- Left -->
+            <!-- LEFT -->
 
             <div class="product-gallery">
 
                 <div class="main-product-image">
 
                     {% if product.image %}
-
                     <img id="mainImage" src="{{ product.image.url }}" alt="{{ product.name }}">
-
                     {% else %}
-
                     <img id="mainImage" src="{% static 'images/no-image.png' %}" alt="No Image">
-
                     {% endif %}
 
                 </div>
@@ -52,342 +41,253 @@
                 <div class="thumbnail-gallery">
 
                     {% if product.image %}
-
                     <img src="{{ product.image.url }}" class="thumb active-thumb" onclick="changeImage(this)">
-
                     {% endif %}
 
                     {% for image in product.images.all %}
-
                     <img src="{{ image.image.url }}" class="thumb" onclick="changeImage(this)">
-
                     {% endfor %}
 
                 </div>
 
             </div>
 
-            <!-- Right -->
+
+            <!-- RIGHT -->
 
             <div class="product-info">
 
                 <span class="category-tag">
-
                     {{ product.category.name }}
-
                 </span>
 
-                <h1>
+                <h1 id="productName">{{ product.name }}</h1>
 
-                    {{ product.name }}
 
-                </h1>
+                <!-- Rating -->
 
                 <div class="product-rating">
 
-                    <div class="stars">
+                    <div class="stars" id="productRatingStars">
+                        {% if review_count %}
 
-                        ★★★★★
+                        {% for i in "12345" %}
+
+                        {% if forloop.counter <= rounded_rating %} <span style="color:#ffc107;">★</span>
+
+                            {% else %}
+
+                            <span style="color:#d6d6d6;">★</span>
+
+                            {% endif %}
+
+                            {% endfor %}
+
+                            {% else %}
+
+                            <span style="color:#d6d6d6;">★★★★★</span>
+
+                            {% endif %}
 
                     </div>
 
-                    <span class="rating-text">
-
-                        No reviews yet
-
+                    <span class="rating-text" id="productRatingText">
+                        {% if review_count %}
+                        {{ average_rating|floatformat:1 }}/5
+                        •
+                        {{ review_count }}
+                        Review{{ review_count|pluralize }}
+                        {% else %}
+                        No Reviews Yet
+                        {% endif %}
                     </span>
 
                 </div>
 
-                <p class="short-description">
 
+                <p class="short-description" id="productShortDescription">
                     {{ product.short_description }}
-
                 </p>
+
+
+                <!-- Price -->
 
                 <div class="price-box">
 
                     {% if product.discount_price %}
 
-                    <span class="discount-price">
-
+                    <span class="discount-price" id="productDiscountPrice">
                         ₹{{ product.discount_price }}
-
                     </span>
 
-                    <span class="original-price">
-
+                    <span class="original-price" id="productOriginalPrice">
                         ₹{{ product.price }}
-
                     </span>
 
                     <span class="discount-badge">
-
                         SALE
-
                     </span>
 
                     {% else %}
 
                     <span class="discount-price">
-
                         ₹{{ product.price }}
-
                     </span>
 
                     {% endif %}
 
                 </div>
+
+
+                <!-- Product Meta -->
 
                 <div class="product-meta">
 
                     <div class="meta-row">
                         <span>Manufacturer</span>
-                        <strong>{{ product.manufacturer }}</strong>
+                        <strong id="productManufacturer">
+                            {{ product.manufacturer }}
+                        </strong>
                     </div>
 
                     <div class="meta-row">
                         <span>Category</span>
-                        <strong>{{ product.category.name }}</strong>
+                        <strong id="productCategory">
+                            {{ product.category.name }}
+                        </strong>
                     </div>
 
                     <div class="meta-row">
                         <span>Weight</span>
-                        <strong>{{ product.weight }} kg</strong>
+                        <strong id="productWeight">
+                            {{ product.weight }} kg
+                        </strong>
                     </div>
 
                     <div class="meta-row">
                         <span>SKU</span>
-                        <strong>{{ product.sku }}</strong>
+                        <strong id="productSKU">
+                            {{ product.sku }}
+                        </strong>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>Packaged Date</span>
+                        <strong>{{ product.packaged_date|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div class="meta-row">
+                        <span>Expiry Date</span>
+                        <strong>{{ product.expiry_date|date:"d M Y" }}</strong>
                     </div>
 
                 </div>
 
+
                 {% if product.stock > 0 %}
 
-                <span class="stock-badge in-stock">
-
+                <span class="stock-badge in-stock" id="productStockStatus">
                     In Stock ({{ product.stock }})
-
                 </span>
 
                 {% else %}
 
-                <span class="stock-badge out-stock">
-
+                <span class="stock-badge out-stock" id="productStockStatus">
                     Out of Stock
-
                 </span>
 
                 {% endif %}
 
-                <!-- Quantity -->
+                <!-- Cart Form -->
 
-                <div class="quantity-section">
+                {% if product.stock > 0 %}
 
-                    <label>
-
-                        Quantity
-
-                    </label>
-
-                    <div class="quantity-box">
-
-                        <button type="button" onclick="decreaseQuantity()">
-
-                            −
-
-                        </button>
-
-                        <input id="quantity" type="number" value="1" min="1" readonly>
-
-                        <button type="button" onclick="increaseQuantity()">
-
-                            +
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <form action="{% url 'add_to_cart' product.id %}" method="POST">
-
+                <form id="cartForm" data-url="{% url 'ajax_add_to_cart' product.id %}">
                     {% csrf_token %}
 
-                    {% if product.stock > 0 %}
+                    <input type="hidden" id="quantityInput" name="quantity" value="1">
 
-                    <form action="{% url 'add_to_cart' product.id %}" method="POST">
-
-                        {% csrf_token %}
-
-                        <button class="primary-btn add-cart-btn">
-
-                            Add To Cart
-
-                        </button>
-
-                        {% if user.is_authenticated %}
-
-                        {% if is_in_wishlist %}
-
-                        <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn remove">
-
-                            ❤️ Remove from Wishlist
-
-                        </a>
-
-                        {% else %}
-
-                        <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn">
-
-                            🤍 Add to Wishlist
-
-                        </a>
-
-                        {% endif %}
-
-                        {% else %}
-
-                        <a href="{% url 'login' %}" class="wishlist-btn">
-
-                            🤍 Login to Wishlist
-
-                        </a>
-
-                        {% endif %}
-
-
-                    </form>
-
-                    {% else %}
-
-                    <button class="primary-btn" disabled>
-
-                        Out of Stock
-
+                    <button type="submit" class="primary-btn add-cart-btn" id="addToCartButton">
+                        Add To Cart
                     </button>
 
-                    {% endif %}
-
                 </form>
+
+                {% else %}
+
+                <button class="primary-btn" disabled>
+
+                    Out of Stock
+
+                </button>
+
+                {% endif %}
+
+
+                <!-- Wishlist -->
+
+                {% if user.is_authenticated %}
+
+                {% if is_in_wishlist %}
+
+                <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn remove">
+
+                    ❤️ Remove from Wishlist
+
+                </a>
+
+                {% else %}
+
+                <a href="{% url 'toggle_wishlist' product.id %}" class="wishlist-btn">
+
+                    🤍 Add to Wishlist
+
+                </a>
+
+                {% endif %}
+
+                {% else %}
+
+                <a href="{% url 'login' %}" class="wishlist-btn">
+
+                    🤍 Login to Wishlist
+
+                </a>
+
+                {% endif %}
 
                 <div class="product-features">
 
                     <div class="feature-item">
-
                         🚚
-
                         <div>
-
                             <h4>Free Delivery</h4>
-
                             <p>On orders above ₹499</p>
-
                         </div>
-
                     </div>
 
                     <div class="feature-item">
-
                         🔒
-
                         <div>
-
                             <h4>Secure Payment</h4>
-
                             <p>100% Secure Checkout</p>
-
                         </div>
-
                     </div>
 
                     <div class="feature-item">
-
                         🌿
-
                         <div>
-
                             <h4>Natural Ingredients</h4>
-
                             <p>No Harmful Chemicals</p>
-
                         </div>
-
                     </div>
 
                     <div class="feature-item">
-
                         ↩
-
                         <div>
-
                             <h4>Easy Returns</h4>
-
                             <p>7 Day Return Policy</p>
-
                         </div>
-
-                    </div>
-
-                </div>
-
-                <div class="delivery-box">
-
-                    <div class="delivery-item">
-
-                        🚚
-
-                        <div>
-
-                            <h4>Free Shipping</h4>
-
-                            <p>Orders above ₹499</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="delivery-item">
-
-                        🔒
-
-                        <div>
-
-                            <h4>Secure Payments</h4>
-
-                            <p>Powered by Razorpay</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="delivery-item">
-
-                        🌿
-
-                        <div>
-
-                            <h4>Natural Ingredients</h4>
-
-                            <p>Eco-friendly products</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="delivery-item">
-
-                        ↩
-
-                        <div>
-
-                            <h4>Easy Returns</h4>
-
-                            <p>Within 7 days</p>
-
-                        </div>
-
                     </div>
 
                 </div>
@@ -400,19 +300,15 @@
 
         <div class="description-section">
 
-            <h2>
+            <h2>Product Description</h2>
 
-                Product Description
-
-            </h2>
-
-            <p>
-
+            <p id="productDescription">
                 {{ product.description }}
-
             </p>
 
         </div>
+
+        <!-- Specifications -->
 
         <div class="product-specifications">
 
@@ -423,10 +319,6 @@
                 <tr>
                     <td>Manufacturer</td>
                     <td>{{ product.manufacturer }}</td>
-                </tr>
-
-                <tr>
-                    <td>Package Size</td>
                 </tr>
 
                 <tr>
@@ -447,6 +339,225 @@
             </table>
 
         </div>
+
+        <!-- Reviews -->
+
+        <!-- ================= Customer Reviews ================= -->
+
+        <section class="reviews-section">
+
+            <div class="reviews-heading">
+
+                <div>
+                    <h2>Customer Reviews</h2>
+
+                    <p>
+                        Based on verified customer reviews.
+                    </p>
+                </div>
+
+                {% if can_review %}
+                <a href="{% url 'add_review' product.id %}" class="write-review-btn">
+                    ✍ Write Review
+                </a>
+                {% endif %}
+
+            </div>
+
+
+            {% if review_count %}
+
+            <div class="reviews-summary">
+
+                <div class="overall-rating">
+
+                    <div class="overall-rating-number">
+                        {{ average_rating|floatformat:1 }}
+                    </div>
+
+                    <div class="overall-stars">
+
+                        {% for i in "12345" %}
+
+                        {% if forloop.counter <= rounded_rating %} <span class="star filled">★</span>
+                            {% else %}
+                            <span class="star">★</span>
+                            {% endif %}
+
+                            {% endfor %}
+
+                    </div>
+
+                    <span class="review-count">
+                        {{ review_count }}
+                        Review{{ review_count|pluralize }}
+                    </span>
+
+                </div>
+
+                <div class="satisfaction-text">
+
+                    <strong>Customer satisfaction</strong>
+
+                    <span>
+                        Based on verified customer reviews.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-list">
+
+                {% for review in reviews %}
+
+                <article class="review-card">
+
+                    <div class="review-top">
+
+                        <div class="reviewer">
+
+                            {% if review.user.profile_image %}
+
+                            <img src="{{ review.user.profile_image.url }}" alt="{{ review.user.username }}"
+                                class="reviewer-image">
+
+                            {% else %}
+
+                            <div class="reviewer-placeholder">
+                                {{ review.user.first_name|first|upper }}
+                            </div>
+
+                            {% endif %}
+
+
+                            <div class="reviewer-info">
+
+                                <div class="reviewer-name-row">
+
+                                    <strong class="reviewer-name">
+                                        {% if review.user.first_name %}
+                                        {{ review.user.first_name }}
+                                        {{ review.user.last_name }}
+                                        {% else %}
+                                        {{ review.user.username }}
+                                        {% endif %}
+                                    </strong>
+
+                                    {% if review.verified %}
+
+                                    <span class="verified-badge">
+                                        ✓ Verified Purchase
+                                    </span>
+
+                                    {% endif %}
+
+                                    {% if request.user == review.user %}
+
+                                    <span class="your-review-badge">
+                                        Your Review
+                                    </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <div class="review-stars">
+
+                                    {% for i in "12345" %}
+
+                                    {% if forloop.counter <= review.rating %} <span class="star filled">★</span>
+                                        {% else %}
+                                        <span class="star">★</span>
+                                        {% endif %}
+
+                                        {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <time class="review-date">
+                            {{ review.created_at|date:"d M Y" }}
+                        </time>
+
+                    </div>
+
+
+                    <div class="review-content">
+
+                        <p>
+                            {{ review.comment }}
+                        </p>
+
+                    </div>
+
+
+                    {% if request.user == review.user %}
+
+                    <div class="review-actions">
+
+                        <a href="{% url 'add_review' product.id %}" class="review-edit-btn">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_review' review.id %}" class="review-delete-btn">
+                            Delete
+                        </a>
+
+                    </div>
+
+                    {% endif %}
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% else %}
+
+            <div class="no-reviews">
+
+                <div class="no-reviews-icon">
+                    ★
+                </div>
+
+                <h3>No reviews yet</h3>
+
+                <p>
+                    Be the first customer to review this product.
+                </p>
+
+                {% if can_review %}
+
+                <a href="{% url 'add_review' product.id %}" class="write-review-btn">
+                    ✍ Write the first review
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if user.is_authenticated and not can_review %}
+
+            <p class="review-restriction">
+                You can review this product only after purchasing
+                and receiving it.
+            </p>
+
+            {% endif %}
+
+        </section>
 
         <!-- Related Products -->
 
@@ -471,9 +582,7 @@
                             {% else %}
 
                             <div class="placeholder">
-
                                 Product Image
-
                             </div>
 
                             {% endif %}

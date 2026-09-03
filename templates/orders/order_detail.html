@@ -4,123 +4,298 @@
 
 <section class="checkout-page">
 
-<div class="container">
+    <div class="container">
 
-<h1>
+        <h1>Order #{{ order.id }}</h1>
 
-Order #{{ order.id }}
+        <div class="order-detail-card">
 
-</h1>
+            <h2>Shipping Details</h2>
 
-<div class="order-detail-card">
+            <p><strong>{{ order.full_name }}</strong></p>
 
-<h2>
+            <p>{{ order.phone }}</p>
 
-Shipping Details
+            <p>{{ order.address }}</p>
 
-</h2>
+            <p>{{ order.city }}, {{ order.state }} - {{ order.pincode }}</p>
 
-<p>
+            <hr>
 
-{{ order.full_name }}
+            <h2>Products</h2>
 
-</p>
+            {% for item in order.items.all %}
 
-<p>
+            <div class="summary-item">
 
-{{ order.phone }}
+                <span>
+                    {{ item.product.name }}
+                    × {{ item.quantity }}
+                </span>
 
-</p>
+                <strong>
+                    ₹{{ item.subtotal }}
+                </strong>
 
-<p>
+            </div>
 
-{{ order.address }}
+            {% endfor %}
 
-</p>
+            <hr>
 
-<p>
+            <div class="summary-total">
 
-{{ order.city }}
+                <span>Total</span>
 
-{{ order.state }}
+                <strong>₹{{ order.total_amount }}</strong>
 
-{{ order.pincode }}
+            </div>
 
-</p>
+            <h2>Order Tracking</h2>
 
-<hr>
+            {% if order.status == "Cancelled" %}
 
-<h2>
+            <div class="alert alert-danger">
 
-Products
+                <strong>This order has been cancelled.</strong>
 
-</h2>
+            </div>
 
-{% for item in order.items.all %}
+            {% else %}
 
-<div class="summary-item">
+            <div class="order-timeline">
 
-<span>
+                <!-- Order Placed -->
 
-{{ item.product.name }}
+                <div class="timeline-item completed">
 
-× {{ item.quantity }}
+                    <div class="circle">✓</div>
 
-</span>
+                    <div>
 
-<strong>
+                        <strong>Order Placed</strong><br>
 
-₹{{ item.price }}
+                        {{ order.created_at|date:"d M Y, h:i A" }}
 
-</strong>
+                    </div>
 
-</div>
+                </div>
 
-{% endfor %}
+                <!-- Confirmed -->
 
-<hr>
+                <div class="timeline-item {% if order.confirmed_at %}completed{% endif %}">
 
-<div class="summary-total">
+                    <div class="circle">
+                        {% if order.confirmed_at %}✓{% endif %}
+                    </div>
 
-<span>
+                    <div>
 
-Total
+                        <strong>Confirmed</strong><br>
 
-</span>
+                        {% if order.confirmed_at %}
+                        {{ order.confirmed_at|date:"d M Y, h:i A" }}
+                        {% else %}
+                        Waiting...
+                        {% endif %}
 
-<strong>
+                    </div>
 
-₹{{ order.total_amount }}
+                </div>
 
-</strong>
+                <!-- Packed -->
 
-</div>
+                <div class="timeline-item {% if order.packed_at %}completed{% endif %}">
 
-<p>
+                    <div class="circle">
+                        {% if order.packed_at %}✓{% endif %}
+                    </div>
 
-Status :
-<strong>
+                    <div>
 
-{{ order.status }}
+                        <strong>Packed</strong><br>
 
-</strong>
+                        {% if order.packed_at %}
+                        {{ order.packed_at|date:"d M Y, h:i A" }}
+                        {% else %}
+                        Waiting...
+                        {% endif %}
 
-</p>
+                    </div>
 
-<p>
+                </div>
 
-Payment :
-<strong>
+                <!-- Shipped -->
 
-{{ order.payment_status }}
+                <div class="timeline-item {% if order.shipped_at %}completed{% endif %}">
 
-</strong>
+                    <div class="circle">
+                        {% if order.shipped_at %}✓{% endif %}
+                    </div>
 
-</p>
+                    <div>
 
-</div>
+                        <strong>Shipped</strong><br>
 
-</div>
+                        {% if order.shipped_at %}
+                        {{ order.shipped_at|date:"d M Y, h:i A" }}
+                        {% else %}
+                        Waiting...
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- Delivered -->
+
+                <div class="timeline-item {% if order.delivered_at %}completed{% endif %}">
+
+                    <div class="circle">
+                        {% if order.delivered_at %}✓{% endif %}
+                    </div>
+
+                    <div>
+
+                        <strong>Delivered</strong><br>
+
+                        {% if order.delivered_at %}
+                        {{ order.delivered_at|date:"d M Y, h:i A" }}
+                        {% else %}
+                        Waiting...
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            <p>
+
+                <strong>Current Status :</strong>
+
+                <span class="status-badge">
+
+                    {{ order.status }}
+
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Payment Status :</strong>
+
+                <span class="payment-badge">
+
+                    {{ order.payment_status }}
+
+                </span>
+
+            </p>
+
+            <br>
+
+            {% if order.status == "Pending" or order.status == "Confirmed" %}
+
+            <br>
+
+            <a href="{% url 'cancel_order' order.id %}" class="btn btn-danger">
+
+                Cancel Order
+
+            </a>
+
+            {% endif %}
+
+            {% if order.return_requested %}
+
+            <br><br>
+
+            <div class="alert alert-warning">
+
+                <strong>Return Requested</strong>
+
+                <br><br>
+
+                {{ order.return_reason }}
+
+                <p>
+
+                    <strong>Return Status :</strong>
+
+                    {{ order.return_status }}
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+            {% if order.status == "Cancelled" %}
+
+            <br><br>
+
+            <div class="alert alert-danger">
+
+                <h4>Order Cancelled</h4>
+
+                <p>
+
+                    <strong>Reason:</strong>
+
+                    {{ order.cancel_reason }}
+
+                </p>
+
+                <p>
+
+                    <strong>Cancelled On:</strong>
+
+                    {{ order.updated_at|date:"d M Y, h:i A" }}
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+            {% if order.status == "Delivered" and not order.return_requested %}
+
+            <br>
+
+            <a href="{% url 'return_order' order.id %}" class="btn btn-warning">
+
+                Return Order
+
+            </a>
+
+            {% endif %}
+
+            <br><br>
+
+            {% if order.status != "Cancelled" %}
+
+            <a href="{% url 'download_invoice' order.id %}" class="btn btn-success">
+
+                Download Invoice
+
+            </a>
+
+            {% endif %}
+
+            <a href="{% url 'my_orders' %}" class="btn btn-secondary">
+
+                Back to Orders
+
+            </a>
+
+        </div>
+
+    </div>
 
 </section>
 

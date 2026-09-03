@@ -9,9 +9,7 @@
     <p>Order #{{ order.id }}</p>
 
     <button id="rzp-button" class="place-order-btn">
-
         Pay ₹{{ order.total_amount }}
-
     </button>
 
 </div>
@@ -20,52 +18,66 @@
 
 <script>
 
+document.addEventListener("DOMContentLoaded", function () {
+
     var options = {
 
-        "key": "{{ razorpay_key }}",
+        key: "{{ razorpay_key }}",
 
-        "amount": "{{ amount }}",
+        amount: "{{ amount }}",
 
-        "currency": "INR",
+        currency: "INR",
 
-        "name": "DHARA",
+        name: "DHARA",
 
-        "description": "Natural Cleaning Products",
+        description: "Order Payment",
 
-        "order_id": "{{ razorpay_order.id }}",
+        order_id: "{{ razorpay_order.id }}",
 
         handler: function (response) {
 
-            console.log(response);
-
             window.location.href =
                 "{% url 'payment_success' order.id %}" +
-                "?order_id=" + response.razorpay_order_id +
-                "&payment_id=" + response.razorpay_payment_id +
-                "&signature=" + response.razorpay_signature;
+                "?payment_id=" +
+                encodeURIComponent(response.razorpay_payment_id) +
+                "&order_id=" +
+                encodeURIComponent(response.razorpay_order_id) +
+                "&signature=" +
+                encodeURIComponent(response.razorpay_signature);
+
         },
 
-        "theme": {
+        prefill: {
+            name: "{{ order.full_name }}",
+            contact: "{{ order.phone }}"
+        },
 
-            "color": "#2E7D32"
-
+        theme: {
+            color: "#2E7D32"
         },
 
         modal: {
+
             ondismiss: function () {
-                alert("Payment popup closed");
-                console.log("Popup closed");
+
+                console.log("Razorpay payment window closed.");
+
             }
-        },
+
+        }
+
     };
 
     var rzp = new Razorpay(options);
 
-    rzp.on('payment.failed', function (response) {
+    rzp.on("payment.failed", function (response) {
 
-        console.log(response.error);
+        console.log("Payment failed:", response.error);
 
-        alert("Payment Failed");
+        alert(
+            "Payment failed.\n\n" +
+            response.error.description
+        );
 
     });
 
@@ -75,7 +87,9 @@
 
         e.preventDefault();
 
-    }
+    };
+
+});
 
 </script>
 

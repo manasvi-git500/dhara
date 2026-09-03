@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:80px 0; max-width:900px;">
+
+    <h2>Return Request</h2>
+
+    <hr>
+
+    <h4>Order Information</h4>
+
+    <p>
+        <strong>Order ID :</strong>
+        #{{ order.id }}
+    </p>
+
+    <p>
+        <strong>Customer :</strong>
+        {{ order.full_name }}
+    </p>
+
+    <p>
+        <strong>Email :</strong>
+        {{ order.user.email }}
+    </p>
+
+    <p>
+        <strong>Phone :</strong>
+        {{ order.phone }}
+    </p>
+
+    <p>
+        <strong>Current Order Status :</strong>
+        {{ order.status }}
+    </p>
+
+    <hr>
+
+    <h4>Return Details</h4>
+
+    <p>
+
+        <strong>Requested On :</strong>
+
+        {{ order.returned_at|date:"d M Y, h:i A" }}
+
+    </p>
+
+    <p>
+
+        <strong>Current Return Status :</strong>
+
+        {{ order.return_status }}
+
+    </p>
+
+    <p>
+
+        <strong>Reason :</strong>
+
+    </p>
+
+    <div class="alert alert-warning">
+
+        {{ order.return_reason }}
+
+    </div>
+
+    <hr>
+
+    {% if order.return_status == "Pending" %}
+
+    <form
+        method="POST"
+        action="{% url 'update_return_status' order.id %}">
+
+        {% csrf_token %}
+
+        <label>
+
+            <strong>Update Return Status</strong>
+
+        </label>
+
+        <select
+            name="status"
+            class="form-control">
+
+            <option value="Approved">
+
+                Approve
+
+            </option>
+
+            <option value="Rejected">
+
+                Reject
+
+            </option>
+
+        </select>
+
+        <br>
+
+        <button class="btn btn-success">
+
+            Update Return Request
+
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <div class="alert alert-success">
+
+        <strong>
+
+            This return request has already been
+
+            {{ order.return_status }}
+
+        </strong>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a
+        href="{% url 'admin_returns' %}"
+        class="btn btn-secondary">
+
+        ← Back to Return Requests
+
+    </a>
+
+</div>
+
+{% endblock %}

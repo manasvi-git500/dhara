@@ -19,9 +19,12 @@
     <link rel="stylesheet" href="{% static 'css/products.css' %}">
     <link rel="stylesheet" href="{% static 'css/shop.css' %}">
     <link rel="stylesheet" href="{% static 'css/product_detail.css' %}">
+    <link rel="stylesheet" href="{% static 'css/order_detail.css' %}">
     <link rel="stylesheet" href="{% static 'css/cart.css' %}">
     <link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
     <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
     <link rel="stylesheet" href="{% static 'css/why.css' %}">
     <link rel="stylesheet" href="{% static 'css/testimonials.css' %}">
     <link rel="stylesheet" href="{% static 'css/newsletter.css' %}">
@@ -62,7 +65,6 @@
                 <ul class="nav-links">
                     <li><a href="/">Home</a></li>
                     <li><a href="{% url 'shop' %}">Shop</a></li>
-                    <li><a href="#">Categories</a></li>
                     <li><a href="#">About</a></li>
                     <li><a href="#">Contact</a></li>
                 </ul>
@@ -80,8 +82,11 @@
                         <i data-lucide="heart"></i>
 
                         {% if wishlist_count %}
-                        <span>{{ wishlist_count }}</span>
-                        {% endif %}
+                        <span id="wishlistCount">
+
+                            {{ wishlist_count|default:0 }}
+
+                        </span> {% endif %}
 
                     </a>
 
@@ -89,14 +94,17 @@
                     <a href="{% url 'cart' %}" class="cart-btn">
                         <i data-lucide="shopping-cart"></i>
 
-                        {% if cart_count %}
-                        <span>{{ cart_count }}</span>
-                        {% endif %}
+                        <span id="cartCount">
+
+                            {{ cart_count|default:0 }}
+
+                        </span>
+
                     </a>
 
                     {% if user.is_authenticated %}
 
-                    <a href="{% url 'profile' %}" class="login-btn">
+                    <a href="{% url 'dashboard' %}" class="login-btn">
                         {{ user.first_name|default:user.username }}
                     </a>
 
@@ -123,6 +131,19 @@
         </div>
 
     </nav>
+
+    <!-- ================= MESSAGES ================= -->
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <!-- ================= PAGE CONTENT ================= -->
 
     <main>
@@ -205,11 +226,14 @@
 
     </footer>
 
+    <div id="toast"></div>
+
     <!-- ================= JAVASCRIPT ================= -->
 
     <script src="{% static 'js/main.js' %}"></script>
     <script src="{% static 'js/navbar.js' %}"></script>
     <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/shop.js' %}"></script>
 
     <script src="https://unpkg.com/lucide@latest"></script>
 

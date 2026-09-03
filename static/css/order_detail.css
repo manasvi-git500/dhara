@@ -1,0 +1,119 @@
+.order-timeline{
+
+    margin:40px 0;
+
+}
+
+.timeline-item{
+
+    display:flex;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.circle{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:2px solid #d0d0d0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-right:20px;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+    color:#888;
+
+    background:#fff;
+
+}
+
+.timeline-item.completed .circle{
+
+    background:#28a745;
+
+    color:white;
+
+    border-color:#28a745;
+
+}
+
+.timeline-item strong{
+
+    font-size:17px;
+
+}
+
+.timeline-item div:last-child{
+
+    line-height:1.5;
+
+}
+
+.status-badge{
+
+display:inline-block;
+
+padding:6px 14px;
+
+background:#28a745;
+
+color:white;
+
+border-radius:20px;
+
+font-weight:bold;
+
+margin-left:8px;
+
+}
+
+.payment-badge{
+
+display:inline-block;
+
+padding:6px 14px;
+
+background:#007bff;
+
+color:white;
+
+border-radius:20px;
+
+font-weight:bold;
+
+margin-left:8px;
+
+}
+
+.payment-badge{
+
+display:inline-block;
+
+padding:6px 14px;
+
+background:#007bff;
+
+color:white;
+
+border-radius:20px;
+
+font-weight:bold;
+
+margin-left:8px;
+
+}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container" style="padding:120px 0;">
+
+    <h2>My Addresses</h2>
+
+    <hr>
+
+    {% if addresses %}
+
+    {% for address in addresses %}
+
+    <div style="border:1px solid #ddd; padding:20px; margin-bottom:20px; border-radius:8px;">
+
+        <h4>
+
+            {{ address.full_name }}
+
+            {% if address.is_default %}
+
+            <span style="
+            background:#2E7D32;
+            color:white;
+            padding:4px 10px;
+            border-radius:20px;
+            font-size:13px;
+            margin-left:10px;
+        ">
+
+                Default
+
+            </span>
+
+            {% endif %}
+
+        </h4>
+
+        <p>{{ address.phone }}</p>
+
+        <p>{{ address.address }}</p>
+
+        <p>{{ address.city }}, {{ address.state }}</p>
+
+        <p>{{ address.pincode }}</p>
+
+        <div style="margin-top:15px;">
+
+            <a href="{% url 'edit_address' address.id %}" class="btn btn-success">
+                Edit
+            </a>
+
+            <a href="{% url 'delete_address' address.id %}" class="btn btn-danger"
+                onclick="return confirm('Delete this address?')">
+                Delete
+            </a>
+
+            {% if not address.is_default %}
+
+            <a href="{% url 'default_address' address.id %}" class="btn btn-success">
+                Make Default
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <p>No addresses added yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'add_address' %}" class="btn btn-success">
+        + Add Address
+    </a>
+
+</div>
+
+{% endblock %}
